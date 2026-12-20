@@ -53,11 +53,7 @@ async fn translate_markup(content: &mut Value) -> bool {
     if obj.get("kind").and_then(Value::as_str) != Some("markdown") {
         return false;
     }
-    let Some(original) = obj
-        .get("value")
-        .and_then(Value::as_str)
-        .map(str::to_owned)
-    else {
+    let Some(original) = obj.get("value").and_then(Value::as_str).map(str::to_owned) else {
         return false;
     };
     let translated = engine::translate(&original).await;

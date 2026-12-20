@@ -13,7 +13,9 @@ use tokio::{
     process::Child,
 };
 
-use super::super::{hover, transport::codec::read_frame, transport::message::Id, transport::process::server_command};
+use super::super::{
+    hover, transport::codec::read_frame, transport::message::Id, transport::process::server_command,
+};
 
 type PendingHovers = Arc<Mutex<HashSet<Id>>>;
 
@@ -55,7 +57,10 @@ fn take_hover_response(pending: &PendingHovers, message: &Value) -> bool {
 async fn session(child: &mut Child) -> Result<ExitStatus> {
     let pending: PendingHovers = Arc::default();
     let mut child_stdin = child.stdin.take().context("missing rust-analyzer stdin")?;
-    let child_stdout = child.stdout.take().context("missing rust-analyzer stdout")?;
+    let child_stdout = child
+        .stdout
+        .take()
+        .context("missing rust-analyzer stdout")?;
 
     // 客户端 -> 服务端：原样转发，只记录 hover 请求。
     let pending_in = pending.clone();
