@@ -1,0 +1,21 @@
+[package]
+name = "lsp-translate-proxy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+blake3 = "1"
+directories = "6"
+futures-util = "0.3"
+moka = { version = "0.12", features = ["sync"] }
+pulldown-cmark = { version = "0.13", default-features = false }
+regex-lite = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-native-roots"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio", "sqlite", "macros"] }
+tokio = { version = "1", features = ["io-std", "io-util", "macros", "process", "rt", "sync", "time"] }
+
+[dev-dependencies]
+tempfile = "3"

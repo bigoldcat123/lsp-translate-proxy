@@ -1,0 +1,16 @@
+{
+  "contents": {
+    "kind": "markdown",
+    "value": "\n```rust\nalloc::vec\n```\n\n```rust\npub struct Vec<T, A = Global>\nwhere\n    A: Allocator,\n{ /* … */ }\n```\n\n---\n\nA contiguous growable array type, written as `Vec<T>`, short for 'vector'.\n\n# Examples\n\n```rust\nlet mut vec = Vec::new();\nvec.push(1);\nvec.push(2);\n\nassert_eq!(vec.len(), 2);\nassert_eq!(vec[0], 1);\n\nassert_eq!(vec.pop(), Some(2));\nassert_eq!(vec.len(), 1);\n\nvec[0] = 7;\nassert_eq!(vec[0], 7);\n\nvec.extend([1, 2, 3]);\n\nfor x in &vec {\n    println!(\"{x}\");\n}\nassert_eq!(vec, [7, 1, 2, 3]);\n```"
+  },
+  "range": {
+    "start": {
+      "line": 0,
+      "character": 9
+    },
+    "end": {
+      "line": 0,
+      "character": 12
+    }
+  }
+}

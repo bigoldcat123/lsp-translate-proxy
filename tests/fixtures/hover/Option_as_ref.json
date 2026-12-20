@@ -1,0 +1,16 @@
+{
+  "range": {
+    "end": {
+      "character": 22,
+      "line": 2
+    },
+    "start": {
+      "character": 16,
+      "line": 2
+    }
+  },
+  "contents": {
+    "kind": "markdown",
+    "value": "\n```rust\ncore::option::Option\n```\n\n```rust\nimpl<T> Option<T>\npub const fn as_ref(&self) -> Option<&T>\n```\n\n---\n\n`T` = `String`\n\n---\n\nConverts from `&Option<T>` to `Option<&T>`.\n\n# Examples\n\nCalculates the length of an <code>Option\\<[String](https://doc.rust-lang.org/nightly/std/string/struct.String.html)\\></code> as an <code>Option\\<[usize](https://doc.rust-lang.org/nightly/core/primitive.usize.html)\\></code>\nwithout moving the [`String`](https://doc.rust-lang.org/nightly/std/string/struct.String.html). The [`map`] method takes the `self` argument by value,\nconsuming the original, so this technique uses `as_ref` to first take an `Option` to a\nreference to the value inside the original.\n\n```rust\nlet text: Option<String> = Some(\"Hello, world!\".to_string());\n// First, cast `Option<String>` to `Option<&String>` with `as_ref`,\n// then consume *that* with `map`, leaving `text` on the stack.\nlet text_length: Option<usize> = text.as_ref().map(|s| s.len());\nprintln!(\"still can print text: {text:?}\");\n```\n\n[`map`]: https://doc.rust-lang.org/nightly/core/option/enum.Option.html#method.map"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "contents": {
+    "kind": "markdown",
+    "value": "\n```rust\ncore::iter::traits::iterator\n```\n\n```rust\npub trait Iterator\n```\n\n---\n\nA trait for dealing with iterators.\n\nThis is the main iterator trait. For more about the concept of iterators\ngenerally, please see the [module-level documentation]. In particular, you\nmay want to know how to [implement `Iterator`](https://doc.rust-lang.org/nightly/core/iter/index.html#implementing-iterator).\n\n[module-level documentation]: https://doc.rust-lang.org/nightly/core/iter/index.html"
+  },
+  "range": {
+    "start": {
+      "line": 3,
+      "character": 17
+    },
+    "end": {
+      "line": 3,
+      "character": 25
+    }
+  }
+}

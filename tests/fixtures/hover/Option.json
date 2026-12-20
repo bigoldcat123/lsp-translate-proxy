@@ -1,0 +1,16 @@
+{
+  "contents": {
+    "kind": "markdown",
+    "value": "\n```rust\ncore::option\n```\n\n```rust\npub enum Option<T> {\n    None,\n    Some( /* … */ ),\n}\n```\n\n---\n\nThe `Option` type. See [the module level documentation](https://doc.rust-lang.org/nightly/core/option/index.html) for more."
+  },
+  "range": {
+    "start": {
+      "line": 1,
+      "character": 9
+    },
+    "end": {
+      "line": 1,
+      "character": 15
+    }
+  }
+}

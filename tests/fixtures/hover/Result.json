@@ -1,0 +1,16 @@
+{
+  "contents": {
+    "kind": "markdown",
+    "value": "\n```rust\ncore::result\n```\n\n```rust\npub enum Result<T, E> {\n    Ok( /* … */ ),\n    Err( /* … */ ),\n}\n```\n\n---\n\n`Result` is a type that represents either success ([`Ok`](https://doc.rust-lang.org/nightly/core/result/enum.Result.html#variant.Ok)) or failure ([`Err`](https://doc.rust-lang.org/nightly/core/result/enum.Result.html#variant.Err)).\n\nSee the [module documentation](https://doc.rust-lang.org/nightly/core/result/index.html) for details."
+  },
+  "range": {
+    "start": {
+      "line": 2,
+      "character": 9
+    },
+    "end": {
+      "line": 2,
+      "character": 15
+    }
+  }
+}
