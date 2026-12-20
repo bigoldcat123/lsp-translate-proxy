@@ -44,3 +44,31 @@ export OPENAI_API_KEY="你的 API 密钥"
 完全退出编辑器，再从设置了环境变量的终端启动。如果从桌面启动 VS Code，也可以通过用户设置中的 `rust-analyzer.server.extraEnv` 传入这些变量。
 
 打开 Rust 项目，将鼠标悬停在 `Vec` 或 `Option` 上，稍后再次悬停查看中文文档。若始终只显示原文，请检查编辑器是否读到了三个环境变量，以及服务地址、模型名称和密钥是否正确。
+
+## 4. 配置翻译缓存（可选）
+
+代理默认将翻译缓存保存在当前用户的 SQLite 数据库中。同一用户的多个项目共用该文件。
+
+| 操作系统 | 默认缓存文件路径 |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\lsp-translate-proxy\translations.db` |
+| Linux | `~/.cache/lsp-translate-proxy/translations.db` |
+| macOS | `~/Library/Caches/lsp-translate-proxy/translations.db` |
+
+在 Linux 上，如果 `XDG_CACHE_HOME` 是绝对路径，默认缓存文件为 `$XDG_CACHE_HOME/lsp-translate-proxy/translations.db`。
+
+三个平台都可以通过环境变量 `LSP_TRANSLATE_CACHE_PATH` 覆盖默认路径。建议使用包含文件名的绝对路径。代理会自动创建缺失的父目录和数据库文件。
+
+**Windows（PowerShell）**
+
+```powershell
+$env:LSP_TRANSLATE_CACHE_PATH = "$HOME\lsp-cache\translations.db"
+```
+
+**Linux 和 macOS（Bash 或 Zsh）**
+
+```sh
+export LSP_TRANSLATE_CACHE_PATH="$HOME/lsp-cache/translations.db"
+```
+
+设置后，完全退出编辑器，再从同一终端启动。要恢复默认路径，移除该环境变量或将其设为空字符串，然后重新启动编辑器。
