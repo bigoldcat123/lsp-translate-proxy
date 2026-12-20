@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: check
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: cargo build --release --locked
+      - name: Package Linux and macOS
+        if: runner.os != 'Windows'
+        run: tar -czf "lsp-translate-proxy-$RUNNER_OS-$RUNNER_ARCH.tar.gz" -C target/release lsp-translate-proxy
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        run: Compress-Archive target/release/lsp-translate-proxy.exe "lsp-translate-proxy-Windows-$env:RUNNER_ARCH.zip"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.os }}
+          path: lsp-translate-proxy-*
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: package-*
+          merge-multiple: true
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum lsp-translate-proxy-* > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --generate-notes lsp-translate-proxy-* SHA256SUMS

@@ -258,3 +258,7 @@ async fn migrate(pool: &SqlitePool) -> Result<()> {
     tx.commit().await?;
     Ok(())
 }
+
+#[cfg(test)]
+#[path = "../../../tests/unit/cache.rs"]
+mod tests;
